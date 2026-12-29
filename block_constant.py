@@ -46,9 +46,9 @@ class ConstantODEblock(ODEblock):
             state_dt = integrator(
                 func, state, t,
                 method=self.opt['method'],
-                options=dict(step_size=self.opt['step_size'], max_iters=self.opt['max_iters']),
+                options=dict(step_size=self.opt['step_size'], max_iters=self.opt['max_iters'], dtype=torch.float32),
                 adjoint_method=self.opt['adjoint_method'],
-                adjoint_options=dict(step_size=self.opt['adjoint_step_size'], max_iters=self.opt['max_iters']),
+                adjoint_options=dict(step_size=self.opt['adjoint_step_size'], max_iters=self.opt['max_iters'], dtype=torch.float32),
                 atol=float(self.atol),
                 rtol=self.rtol,
                 adjoint_atol=float(self.atol_adjoint),
@@ -57,7 +57,7 @@ class ConstantODEblock(ODEblock):
             state_dt = integrator(
                 func, state, t,
                 method=self.opt['method'],
-                options=dict(step_size=self.opt['step_size'], max_iters=self.opt['max_iters']),
+                options=dict(step_size=self.opt['step_size'], max_iters=self.opt['max_iters'], dtype=torch.float32),
                 atol=float(self.atol),
                 rtol=float(self.rtol))
 

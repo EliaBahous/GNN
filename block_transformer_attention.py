@@ -54,9 +54,9 @@ class AttODEblock(ODEblock):
       state_dt = integrator(
         func, state, t,
         method=self.opt['method'],
-        options={'step_size': self.opt['step_size']},
+        options={'step_size': self.opt['step_size'], 'dtype': torch.float32},
         adjoint_method=self.opt['adjoint_method'],
-        adjoint_options={'step_size': self.opt['adjoint_step_size']},
+        adjoint_options={'step_size': self.opt['adjoint_step_size'], 'dtype': torch.float32},
         atol=_atol,
         rtol=_rtol,
         adjoint_atol=_atol_adj,
@@ -65,7 +65,7 @@ class AttODEblock(ODEblock):
       state_dt = integrator(
         func, state, t,
         method=self.opt['method'],
-        options={'step_size': self.opt['step_size']},
+        options={'step_size': self.opt['step_size'], 'dtype': torch.float32},
         atol=_atol,
         rtol=_rtol)
 

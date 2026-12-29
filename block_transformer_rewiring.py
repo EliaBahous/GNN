@@ -226,9 +226,9 @@ class RewireAttODEblock(ODEblock):
       state_dt = integrator(
         func, state, t,
         method=self.opt['method'],
-        options={'step_size': self.opt['step_size']},
+        options={'step_size': self.opt['step_size'], 'dtype': torch.float32},
         adjoint_method=self.opt['adjoint_method'],
-        adjoint_options={'step_size': self.opt['adjoint_step_size']},
+        adjoint_options={'step_size': self.opt['adjoint_step_size'], 'dtype': torch.float32},
         atol=float(self.atol),
         rtol=self.rtol,
         adjoint_atol=float(self.atol_adjoint),
@@ -237,7 +237,7 @@ class RewireAttODEblock(ODEblock):
       state_dt = integrator(
         func, state, t,
         method=self.opt['method'],
-        options={'step_size': self.opt['step_size']},
+        options={'step_size': self.opt['step_size'], 'dtype': torch.float32},
         atol=float(self.atol),
         rtol=float(self.rtol))
 
