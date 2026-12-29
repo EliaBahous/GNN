@@ -1,4 +1,6 @@
-data/*
+data/*/processed/
+data/Computers_DW128.pkl
+data/.DS_Store
 __pycache__/*
 .idea
 .DS_Store
