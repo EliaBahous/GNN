@@ -1,37 +1,24 @@
 dataset: Pubmed
 
 # ===== Architecture =====
-block: attention
-hidden_dim: 64
-feat_hidden_dim: 64
-heads: 2
-attention_dim: 32
+use_mlp: true
+hidden_dim: 128
+heads: 8
+attention_dim: 128
 
 # ===== Attention =====
-attention_type: cosine_sim
+attention_type: scaled_dot
 
 # ===== ODE =====
-adjoint: false
-time: 6
-max_nfe: 1500
-tol_scale: 200.0
-tol_scale_adjoint: 200.0
+time: 18
+tol_scale: 800
+max_nfe: 5000
 
 # ===== Training =====
-lr: 0.01
-decay: 0.002
-epoch: 30
+lr: 0.008
+decay: 0.005
+epoch: 100
 
 # ===== Regularization =====
-dropout: 0.2
-input_dropout: 0.3
-
-# ===== Rewiring =====
-new_edges: random
-rw_addD: 0.005
-rw_rmvR: 0.005
-
-# ===== Diagnostics =====
-leaky_relu_slope: 0.2
-add_source: true
-adjoint_method: adaptive_heun
+dropout: 0.15
+input_dropout: 0.4

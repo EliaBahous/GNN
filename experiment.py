@@ -323,7 +323,12 @@ if __name__ == '__main__':
                         help='Base seed for reproducibility')
     args = parser.parse_args()
 
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    if torch.cuda.is_available():
+        device = torch.device('cuda')
+    elif torch.backends.mps.is_available():
+        device = torch.device('mps')
+    else:
+        device = torch.device('cpu')
     print(f"Device: {device}")
     print(f"Datasets: {args.datasets}")
     print(f"Removal percentages: {[f'{p*100:.0f}%' for p in args.remove_pcts]}")

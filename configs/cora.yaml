@@ -10,7 +10,7 @@ attention_dim: 128
 attention_type: scaled_dot
 
 # ===== ODE =====
-time: 20
+time: 18
 tol_scale: 800
 max_nfe: 5000
 
