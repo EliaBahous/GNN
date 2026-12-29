@@ -17,6 +17,9 @@ import os
 import random
 import sys
 import time
+import warnings
+
+warnings.filterwarnings('ignore')
 from collections import defaultdict
 from datetime import datetime
 
