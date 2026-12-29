@@ -1,7 +1,10 @@
 torch
 torch_geometric
+torch_scatter
 torchdiffeq
 pyyaml
 scikit-learn
 matplotlib
 numpy
+six
+numba
