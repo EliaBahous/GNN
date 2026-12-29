@@ -66,7 +66,7 @@ class ODEblock(nn.Module):
         self.rtol_adjoint = 1e-9
 
     def set_time(self, time):
-        self.t = torch.tensor([0, time]).to(self.device)
+        self.t = torch.tensor([0, time], dtype=torch.float32).to(self.device)
 
     def __repr__(self):
         return self.__class__.__name__ + '( Time Interval ' + str(self.t[0].item()) + ' -> ' + str(self.t[1].item()) \

@@ -4,7 +4,7 @@ from utils import get_rw_adj, gcn_norm_fill_val
 
 
 class ConstantODEblock(ODEblock):
-    def __init__(self, odefunc, regularization_fns, opt, data, device, t=torch.tensor([0, 1])):
+    def __init__(self, odefunc, regularization_fns, opt, data, device, t=torch.tensor([0, 1], dtype=torch.float32)):
         super(ConstantODEblock, self).__init__(odefunc, regularization_fns, opt, data, device, t)
 
         self.aug_dim = 2 if opt['augment'] else 1

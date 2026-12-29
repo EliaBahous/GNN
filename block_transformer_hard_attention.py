@@ -5,7 +5,7 @@ from utils import get_rw_adj
 from torch_geometric.utils import scatter
 
 class HardAttODEblock(ODEblock):
-  def __init__(self, odefunc, regularization_fns, opt, data, device, t=torch.tensor([0, 1]), gamma=0.5):
+  def __init__(self, odefunc, regularization_fns, opt, data, device, t=torch.tensor([0, 1], dtype=torch.float32), gamma=0.5):
     super(HardAttODEblock, self).__init__(odefunc, regularization_fns, opt, data, device, t)
     assert opt['att_samp_pct'] > 0 and opt['att_samp_pct'] <= 1, "attention sampling threshold must be in (0,1]"
     self.opt = opt
