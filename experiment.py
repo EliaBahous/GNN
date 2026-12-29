@@ -335,9 +335,13 @@ if __name__ == '__main__':
                         help='Print per-epoch training logs')
     parser.add_argument('--seed_base', type=int, default=42,
                         help='Base seed for reproducibility')
+    parser.add_argument('--device', type=str, default=None,
+                        help='Force device: cpu, cuda, or mps')
     args = parser.parse_args()
 
-    if torch.cuda.is_available():
+    if args.device:
+        device = torch.device(args.device)
+    elif torch.cuda.is_available():
         device = torch.device('cuda')
     elif torch.backends.mps.is_available():
         device = torch.device('mps')
