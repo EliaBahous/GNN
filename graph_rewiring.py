@@ -4,7 +4,7 @@ functions to generate a graph from the input graph and features
 
 import torch.nn.functional as F
 import torch.sparse
-from torch_scatter import scatter
+from torch_geometric.utils import scatter
 from torch_geometric.transforms.two_hop import TwoHop
 from torch_geometric.transforms import GDC
 from utils import get_rw_adj, get_full_adjacency, ROOT_DIR

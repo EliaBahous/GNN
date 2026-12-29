@@ -2,7 +2,7 @@ import torch
 from function_transformer_attention import SpGraphTransAttentionLayer
 from base_classes import ODEblock
 from utils import get_rw_adj
-from torch_scatter import scatter
+from torch_geometric.utils import scatter
 import numpy as np
 from torch_geometric.utils import remove_self_loops
 

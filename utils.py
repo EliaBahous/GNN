@@ -6,8 +6,7 @@ import os
 import scipy
 from scipy.stats import sem
 import numpy as np
-from torch_scatter import scatter_add
-from torch_geometric.utils import add_remaining_self_loops
+from torch_geometric.utils import scatter, add_remaining_self_loops
 from torch_geometric.utils.num_nodes import maybe_num_nodes
 from torch_geometric.utils.convert import to_scipy_sparse_matrix
 from sklearn.preprocessing import normalize
@@ -66,7 +65,7 @@ def gcn_norm_fill_val(edge_index, edge_weight=None, fill_value=0., num_nodes=Non
     edge_weight = tmp_edge_weight
 
   row, col = edge_index[0], edge_index[1]
-  deg = scatter_add(edge_weight, col, dim=0, dim_size=num_nodes)
+  deg = scatter(edge_weight, col, dim=0, dim_size=num_nodes, reduce='add')
   deg_inv_sqrt = deg.pow_(-0.5)
   deg_inv_sqrt.masked_fill_(deg_inv_sqrt == float('inf'), 0)
   return edge_index, deg_inv_sqrt[row] * edge_weight * deg_inv_sqrt[col]
@@ -117,7 +116,7 @@ def get_rw_adj(edge_index, edge_weight=None, norm_dim=1, fill_value=0., num_node
 
   row, col = edge_index[0], edge_index[1]
   indices = row if norm_dim == 0 else col
-  deg = scatter_add(edge_weight, indices, dim=0, dim_size=num_nodes)
+  deg = scatter(edge_weight, indices, dim=0, dim_size=num_nodes, reduce='add')
   deg_inv_sqrt = deg.pow_(-1)
   edge_weight = deg_inv_sqrt[indices] * edge_weight if norm_dim == 0 else edge_weight * deg_inv_sqrt[indices]
   return edge_index, edge_weight
@@ -171,7 +170,8 @@ def get_full_adjacency(num_nodes):
 from typing import Optional
 import torch
 from torch import Tensor
-from torch_scatter import scatter, segment_csr, gather_csr
+from torch_geometric.utils import scatter
+from torch_geometric.nn import aggr
 
 
 # https://twitter.com/jon_barron/status/1387167648669048833?s=12
@@ -198,7 +198,15 @@ def squareplus(src: Tensor, index: Optional[Tensor], ptr: Optional[Tensor] = Non
   out = (out + torch.sqrt(out ** 2 + 4)) / 2
 
   if ptr is not None:
-    out_sum = gather_csr(segment_csr(out, ptr, reduce='sum'), ptr)
+    # CSR-based sum: compute segment sums and gather back
+    import torch as _torch
+    seg_sum = _torch.zeros(ptr.size(0) - 1, *out.shape[1:], device=out.device, dtype=out.dtype)
+    for i in range(ptr.size(0) - 1):
+      seg_sum[i] = out[ptr[i]:ptr[i+1]].sum(dim=0)
+    seg_ids = _torch.zeros(out.size(0), dtype=_torch.long, device=out.device)
+    for i in range(ptr.size(0) - 1):
+      seg_ids[ptr[i]:ptr[i+1]] = i
+    out_sum = seg_sum[seg_ids]
   elif index is not None:
     N = maybe_num_nodes(index, num_nodes)
     out_sum = scatter(out, index, dim=0, dim_size=N, reduce='sum')[index]

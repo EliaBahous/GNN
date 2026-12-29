@@ -2,7 +2,7 @@ import torch
 from function_transformer_attention import SpGraphTransAttentionLayer
 from base_classes import ODEblock
 from utils import get_rw_adj
-from torch_scatter import scatter
+from torch_geometric.utils import scatter
 
 class HardAttODEblock(ODEblock):
   def __init__(self, odefunc, regularization_fns, opt, data, device, t=torch.tensor([0, 1]), gamma=0.5):
