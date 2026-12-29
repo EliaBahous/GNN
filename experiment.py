@@ -23,8 +23,12 @@ from datetime import datetime
 # Force unbuffered output so progress shows in real time
 os.environ['PYTHONUNBUFFERED'] = '1'
 
-import numpy as np
 import torch
+# Patch for newer PyTorch versions where torch.jit.script was removed
+if not hasattr(torch.jit, 'script'):
+    torch.jit.script = lambda f=None, *args, **kwargs: f if f else lambda f: f
+
+import numpy as np
 import torch.nn.functional as F
 import yaml
 from sklearn.metrics import roc_auc_score, average_precision_score
