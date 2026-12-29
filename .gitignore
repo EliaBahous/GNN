@@ -7,3 +7,4 @@ __pycache__/*
 lib/*
 *.html
 to-delete/
+gnn_venv/
