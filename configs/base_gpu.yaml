@@ -1,0 +1,68 @@
+# ===== Base config for GPU (CUDA / MPS) =====
+# Strong parameters — use when GPU acceleration is available
+
+dataset: null
+
+# ===== Model =====
+function: laplacian
+block: attention
+
+hidden_dim: 128
+attention_dim: 128
+heads: 8
+use_mlp: true
+fc_out: false
+batch_norm: false
+
+# ===== Attention =====
+attention_type: scaled_dot
+attention_norm_idx: 0
+square_plus: true
+reweight_attention: false
+att_samp_pct: 1.0
+
+# ===== ODE Solver =====
+method: dopri5
+adjoint: false
+exact: false
+time: 18
+step_size: 1
+max_nfe: 5000
+tol_scale: 800.0
+
+# ===== Training =====
+optimizer: adam
+lr: 0.008
+decay: 0.005
+max_epochs: 200
+epoch: 100
+patience: 50
+no_early: true
+
+# ===== Regularization =====
+dropout: 0.15
+input_dropout: 0.4
+
+# ===== Labels =====
+use_labels: true
+label_rate: 0.5
+
+# ===== Graph Processing (disabled by default) =====
+rewiring: null
+new_edges: null
+rw_addD: 0.0
+rw_rmvR: 0.0
+
+# ===== Diagnostics =====
+beltrami: false
+kinetic_energy: null
+jacobian_norm2: null
+total_deriv: null
+directional_penalty: null
+augment: false
+self_loop_weight: 1
+no_alpha_sigmoid: false
+use_flux: false
+adjoint_step_size: 1
+leaky_relu_slope: 0.2
+add_source: true

@@ -201,9 +201,17 @@ def run_experiment(datasets, remove_pcts, reps, config_dir, device, verbose=Fals
     """Run the full experiment sweep."""
     all_results = []
 
+    if device.type in ('cuda', 'mps'):
+        base_config = os.path.join(config_dir, "base_gpu.yaml")
+    else:
+        base_config = os.path.join(config_dir, "base_cpu.yaml")
+    if not os.path.exists(base_config):
+        base_config = os.path.join(config_dir, "base.yaml")
+    print(f"Config: {os.path.basename(base_config)}")
+
     for ds_name in datasets:
         override_path = os.path.join(config_dir, f"{ds_name.lower()}.yaml")
-        opt = load_config(os.path.join(config_dir, "base.yaml"), override_path)
+        opt = load_config(base_config, override_path)
         opt['dataset'] = ds_name
 
         for pct in remove_pcts:
