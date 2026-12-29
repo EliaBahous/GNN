@@ -44,24 +44,30 @@ class AttODEblock(ODEblock):
     func = self.reg_odefunc if self.training and self.nreg > 0 else self.odefunc
     state = (x,) + reg_states if self.training and self.nreg > 0 else x
 
+    # Use float32 tolerances for MPS compatibility
+    _atol = float(self.atol)
+    _rtol = float(self.rtol)
+
     if self.opt["adjoint"] and self.training:
+      _atol_adj = float(self.atol_adjoint)
+      _rtol_adj = float(self.rtol_adjoint)
       state_dt = integrator(
         func, state, t,
         method=self.opt['method'],
         options={'step_size': self.opt['step_size']},
         adjoint_method=self.opt['adjoint_method'],
         adjoint_options={'step_size': self.opt['adjoint_step_size']},
-        atol=self.atol,
-        rtol=self.rtol,
-        adjoint_atol=self.atol_adjoint,
-        adjoint_rtol=self.rtol_adjoint)
+        atol=_atol,
+        rtol=_rtol,
+        adjoint_atol=_atol_adj,
+        adjoint_rtol=_rtol_adj)
     else:
       state_dt = integrator(
         func, state, t,
         method=self.opt['method'],
         options={'step_size': self.opt['step_size']},
-        atol=self.atol,
-        rtol=self.rtol)
+        atol=_atol,
+        rtol=_rtol)
 
     if self.training and self.nreg > 0:
       z = state_dt[0][1]

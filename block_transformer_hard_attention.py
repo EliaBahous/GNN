@@ -82,17 +82,17 @@ class HardAttODEblock(ODEblock):
         options={'step_size': self.opt['step_size']},
         adjoint_method=self.opt['adjoint_method'],
         adjoint_options={'step_size': self.opt['adjoint_step_size']},
-        atol=self.atol,
+        atol=float(self.atol),
         rtol=self.rtol,
-        adjoint_atol=self.atol_adjoint,
-        adjoint_rtol=self.rtol_adjoint)
+        adjoint_atol=float(self.atol_adjoint),
+        adjoint_rtol=float(self.rtol_adjoint))
     else:
       state_dt = integrator(
         func, state, t,
         method=self.opt['method'],
         options={'step_size': self.opt['step_size']},
-        atol=self.atol,
-        rtol=self.rtol)
+        atol=float(self.atol),
+        rtol=float(self.rtol))
 
     if self.training and self.nreg > 0:
       z = state_dt[0][1]

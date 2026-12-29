@@ -52,17 +52,17 @@ class MixedODEblock(ODEblock):
         options={'step_size': self.opt['step_size']},
         adjoint_method=self.opt['adjoint_method'],
         adjoint_options={'step_size': self.opt['adjoint_step_size']},
-        atol=self.atol,
+        atol=float(self.atol),
         rtol=self.rtol,
-        adjoint_atol=self.atol_adjoint,
-        adjoint_rtol=self.rtol_adjoint)[1]
+        adjoint_atol=float(self.atol_adjoint),
+        adjoint_rtol=float(self.rtol_adjoint))[1]
     else:
       z = integrator(
         self.odefunc, x, t,
         method=self.opt['method'],
         options={'step_size': self.opt['step_size']},
-        atol=self.atol,
-        rtol=self.rtol)[1]
+        atol=float(self.atol),
+        rtol=float(self.rtol))[1]
 
     return z
 
