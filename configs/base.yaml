@@ -5,10 +5,10 @@ dataset: null
 function: laplacian
 block: attention
 
-hidden_dim: 64
-attention_dim: 64
-heads: 4
-use_mlp: false
+hidden_dim: 128
+attention_dim: 128
+heads: 8
+use_mlp: true
 fc_out: false
 batch_norm: false
 
@@ -23,21 +23,22 @@ att_samp_pct: 1.0
 method: dopri5
 adjoint: false
 exact: false
-time: 10
+time: 18
 step_size: 1
 max_nfe: 5000
-tol_scale: 1.0
+tol_scale: 50.0
 
 # ===== Training =====
 optimizer: adam
-lr: 0.006
-decay: 0.001
-max_epochs: 60
+lr: 0.005
+decay: 0.002
+max_epochs: 200
+epoch: 100
 patience: 50
 no_early: true
 
 # ===== Regularization =====
-dropout: 0.4
+dropout: 0.3
 input_dropout: 0.4
 
 # ===== Labels =====
@@ -49,6 +50,7 @@ rewiring: null
 new_edges: null
 rw_addD: 0.0
 rw_rmvR: 0.0
+
 # ===== Diagnostics =====
 beltrami: false
 kinetic_energy: null
@@ -60,3 +62,5 @@ self_loop_weight: 1
 no_alpha_sigmoid: false
 use_flux: false
 adjoint_step_size: 1
+leaky_relu_slope: 0.2
+add_source: true

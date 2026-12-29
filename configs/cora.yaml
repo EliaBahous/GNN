@@ -2,7 +2,7 @@ dataset: Cora
 
 # ===== Architecture =====
 use_mlp: true
-hidden_dim: 64
+hidden_dim: 128
 heads: 8
 attention_dim: 128
 
@@ -11,18 +11,14 @@ attention_type: scaled_dot
 
 # ===== ODE =====
 time: 20
-tol_scale: 70
+tol_scale: 800
+max_nfe: 5000
 
 # ===== Training =====
-lr: 0.009
-decay: 0.007
+lr: 0.008
+decay: 0.005
+epoch: 100
 
 # ===== Regularization =====
-dropout: 0.2
-input_dropout: 0.5
-
-
-# ===== Diagnostics =====
-leaky_relu_slope: 0.2
-epoch: 20
-add_source: false
+dropout: 0.15
+input_dropout: 0.4

@@ -4,5 +4,4 @@ __pycache__/*
 .DS_Store
 lib/*
 *.html
-*.csv
-*.txt
+to-delete/

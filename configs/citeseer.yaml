@@ -1,29 +1,28 @@
 dataset: Citeseer
 
 # ===== Architecture =====
-hidden_dim: 80
-heads: 8
+hidden_dim: 64
+heads: 4
 attention_dim: 32
 
 # ===== Attention =====
-attention_type: exp_kernel
-attention_norm_idx: 1
+attention_type: scaled_dot
+attention_norm_idx: 0
 
 # ===== ODE =====
-exact: true
+exact: false
 time: 8
-max_nfe: 3000
-tol_scale: 2.9
+max_nfe: 2000
+tol_scale: 100.0
 
 # ===== Training =====
-lr: 0.0086
-decay: 0.1
-max_epochs: 1000
-epoch: 20
+lr: 0.008
+decay: 0.005
+epoch: 50
 
 # ===== Regularization =====
-dropout: 0.75
-input_dropout: 0.68
+dropout: 0.5
+input_dropout: 0.5
 
 # ===== Graph Processing =====
 new_edges: random
@@ -31,6 +30,6 @@ rw_addD: 0.02
 rw_rmvR: 0.02
 
 # ===== Diagnostics =====
-leaky_relu_slope: 0.5825086997804176
+leaky_relu_slope: 0.4
 add_source: true
 adjoint_method: adaptive_heun

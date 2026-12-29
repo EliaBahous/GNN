@@ -2,7 +2,7 @@ dataset: null
 
 # ===== Architecture =====
 block: attention
-hidden_dim: 64
+hidden_dim: 128
 feat_hidden_dim: 64
 heads: 4
 attention_dim: 64
@@ -10,26 +10,25 @@ attention_dim: 64
 # ===== Attention =====
 attention_type: cosine_sim
 
-# ===== ODE (PubMed-specific) =====
+# ===== ODE =====
 adjoint: true
-time: 13
+time: 15
 max_nfe: 3000
-tol_scale: 1000.0
-tol_scale_adjoint: 16324.368093998313
+tol_scale: 500.0
+tol_scale_adjoint: 500.0
 
 # ===== Training =====
 lr: 0.005
-decay: 0.0005
-max_epochs: 150
+decay: 0.001
+max_epochs: 200
+epoch: 100
 
 # ===== Rewiring =====
 new_edges: random
 rw_addD: 0.005
 rw_rmvR: 0.005
 
-
 # ===== Diagnostics =====
 leaky_relu_slope: 0.2
-epoch: 600
 add_source: true
 adjoint_method: adaptive_heun
