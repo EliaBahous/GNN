@@ -85,6 +85,8 @@ def prepare_data(dataset_name, percentage_remove, seed=None):
 
 def train_model(opt, dataset, device, verbose=False):
     """Train the GNN model and return it with training metrics."""
+    if device.type == 'mps':
+        dataset.data.x = dataset.data.x.float()
     model = GNN(opt, dataset, device).to(device)
     data = dataset.data.to(device)
     parameters = [p for p in model.parameters() if p.requires_grad]
